@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">From recv to the Linux scheduler</title>
+  <desc id="desc">A message stays in the Rust channel. Parking waits through futex. Waking makes the Linux task runnable before the scheduler resumes it.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#76d7c4" stroke-width="2"/></marker></defs>
+  <rect width="1200" height="630" rx="24" fill="#101827"/>
+  <g font-family="system-ui, sans-serif" fill="#f0f5fc">
+    <text x="64" y="82" font-size="38" font-weight="700">Where does a waiting thread go?</text>
+    <text x="66" y="122" font-size="21" fill="#afc0d6">Rust mpsc · park / unpark · Linux futex · scheduler</text>
+    <g fill="#1b2b42" stroke="#425977" stroke-width="2">
+      <rect x="64" y="174" width="310" height="155" rx="16"/>
+      <rect x="445" y="174" width="310" height="155" rx="16"/>
+      <rect x="826" y="174" width="310" height="155" rx="16"/>
+    </g>
+    <g font-size="27" font-weight="600">
+      <text x="89" y="218">Channel</text><text x="470" y="218">Parker</text><text x="851" y="218">Linux kernel</text>
+    </g>
+    <g font-size="20" fill="#c6d4e6">
+      <text x="89" y="260">recv() / send()</text><text x="89" y="294">Message + waiter</text>
+      <text x="470" y="260">park() / unpark()</text><text x="470" y="294">Notification state</text>
+      <text x="851" y="260">futex WAIT / WAKE</text><text x="851" y="294">Task scheduling</text>
+    </g>
+    <g stroke="#76d7c4" stroke-width="3" marker-end="url(#arrow)"><path d="M383 250H430"/><path d="M764 250H811"/></g>
+    <text x="65" y="394" font-size="20" fill="#afc0d6">RECEIVING THREAD</text>
+    <g font-size="23"><text x="66" y="450">Running</text><text x="341" y="450">Blocked</text><text x="624" y="450">Runnable</text><text x="933" y="450">Running</text></g>
+    <g stroke="#76d7c4" stroke-width="3" marker-end="url(#arrow)"><path d="M181 442H319"/><path d="M454 442H600"/><path d="M758 442H909"/></g>
+    <g font-size="17" fill="#afc0d6"><text x="203" y="420">wait</text><text x="486" y="420">wake</text><text x="786" y="420">schedule</text></g>
+    <text x="66" y="550" font-size="23" fill="#76d7c4">A pending function call does not mean the CPU is executing it.</text>
+  </g>
+</svg>
