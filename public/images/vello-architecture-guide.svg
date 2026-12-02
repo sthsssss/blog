@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
+<title id="title">Vello: from scene to pixels</title><desc id="desc">Scene flows through Encoding, Recording and WgpuEngine to GPU compute stages and an output texture.</desc>
+<rect width="1200" height="480" fill="#101b30"/>
+<g font-family="system-ui,sans-serif"><text x="64" y="85" font-size="38" font-weight="700" fill="#f5f7ff">Vello — from scene to pixels</text><text x="64" y="125" font-size="20" fill="#abbcd8">Scene data → GPU operations → rendered image</text>
+<g fill="#203655" stroke="#617ea6" stroke-width="2"><rect x="64" y="180" width="225" height="90" rx="12"/><rect x="342" y="180" width="225" height="90" rx="12"/><rect x="620" y="180" width="225" height="90" rx="12"/><rect x="898" y="180" width="238" height="90" rx="12"/></g>
+<g font-size="24" text-anchor="middle" fill="#fff"><text x="176" y="233">Scene</text><text x="454" y="233">Encoding</text><text x="732" y="233">Recording</text><text x="1017" y="233">WgpuEngine</text></g>
+<g font-size="30" text-anchor="middle" fill="#82daca"><text x="315" y="235">→</text><text x="593" y="235">→</text><text x="871" y="235">→</text><text x="1017" y="314">↓</text></g>
+<rect x="620" y="335" width="516" height="90" rx="12" fill="#16473f" stroke="#82daca" stroke-width="2"/><text x="878" y="389" text-anchor="middle" font-size="24" fill="#fff">GPU compute → output texture</text><text x="64" y="376" font-size="19" fill="#abbcd8">Compute-based renderer</text><text x="64" y="406" font-size="18" fill="#abbcd8">Architecture reading guide · e4ba6e2</text></g></svg>
